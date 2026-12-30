@@ -27,7 +27,7 @@ class FloatingService : Service() {
         head.addView(small("■") { stopSelf() }) // Close 1: stop service/app floating feature
         head.addView(small("—") { window?.removeView(box); stopForeground(STOP_FOREGROUND_REMOVE); stopSelf() }) // Close 2: hide menu
         box.addView(head)
-        box.addView(small("🎙 Voice OFF / Inject unavailable") { Toast.makeText(this,"System-wide microphone replacement needs OS/root support",Toast.LENGTH_LONG).show() })
+        box.addView(small("🎙 Voice OFF / Inject unavailable") { Toast.makeText(this,"System-wide microphone replacement needs OS/Shizuku support",Toast.LENGTH_LONG).show() })
         box.addView(small("♫ Voice Library") { Toast.makeText(this,"Open FF VOICE to manage saved audio",Toast.LENGTH_SHORT).show() })
         val lp = WindowManager.LayoutParams(WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT, if (Build.VERSION.SDK_INT >= 26) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY else WindowManager.LayoutParams.TYPE_PHONE, WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT).apply { gravity = Gravity.TOP or Gravity.START; x = 24; y = 180 }
         box.setOnTouchListener(object : View.OnTouchListener { var sx=0f; var sy=0f; var ox=0; var oy=0; override fun onTouch(v: View, e: MotionEvent): Boolean { when(e.action) { MotionEvent.ACTION_DOWN -> { sx=e.rawX; sy=e.rawY; ox=lp.x; oy=lp.y; return true }; MotionEvent.ACTION_MOVE -> { lp.x=ox+(e.rawX-sx).toInt(); lp.y=oy+(e.rawY-sy).toInt(); window?.updateViewLayout(box,lp); return true } }; return false } })
